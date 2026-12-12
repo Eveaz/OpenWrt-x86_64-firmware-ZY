@@ -141,7 +141,7 @@ jobs:
       run: |
         mkdir -p release
         cd firmware
-        zip -r "$GITHUB_WORKSPACE/release/OpenWrt_ZY_${{ env.FILE_DATE }}.zip" .
+        zip -r "$GITHUB_WORKSPACE/release/OpenWrt_x86_ZY_${{ env.FILE_DATE }}.zip" .
         ls -lh "$GITHUB_WORKSPACE/release"
 
     - name: Deploy to Server
@@ -156,7 +156,7 @@ jobs:
         ARGS: "-rlgoDzvc -i"
         SCRIPT_AFTER: |
           cd "/www/wwwroot/${{ secrets.REMOTE_HOST }}/OpenWrt/"
-          ls -1 OpenWrt_ZY_*.zip | sort -r | tail -n +4 | xargs -r rm -f
+          ls -1 OpenWrt_x86_ZY_*.zip | sort -r | tail -n +4 | xargs -r rm -f
           ls -lh
 
     - name: Delete old workflow runs
